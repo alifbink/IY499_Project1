@@ -44,9 +44,12 @@ def calculate_variation(data):
 
 def find_dominant_bytes(frequency):
     """Find the most frequently occurring byte values."""
-    sorted_bytes = sorted(frequency.items(), key=lambda item: item[1], reverse=True) # .items() returns list of tuples (key, value)
+    sorted_bytes = sorted(frequency.items(), key=lambda item: item[1], reverse=True) 
+    # .items() returns list of tuples (key, value), sorts highest to lowest using frequency of bytes
 
     return sorted_bytes
+
+# connector to generator
 
 def analyse_file(data):
     """Returns a dictionary of calculated frequency, average, variation and dominant byte(s) in file uploaded."""

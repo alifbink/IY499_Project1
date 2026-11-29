@@ -57,4 +57,3 @@ def create_window():
 
     root.mainloop()
 
-create_window()
