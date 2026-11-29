@@ -1,8 +1,8 @@
 # file handling
 
-def read_file(filename):
+def read_file(filepath):
     """Simple file reader that reads a file as raw bytes and returns the data."""
-    with open(filename, "rb") as file:
+    with open(filepath, "rb") as file:
         data = file.read()
 
     return data
@@ -44,8 +44,9 @@ def calculate_variation(data):
 
 def find_dominant_bytes(frequency):
     """Find the most frequently occurring byte values."""
-    # TODO
-    return 0
+    sorted_bytes = sorted(frequency.items(), key=lambda item: item[1], reverse=True) # .items() returns list of tuples (key, value)
+
+    return sorted_bytes
 
 def analyse_file(data):
     """Returns a dictionary of calculated frequency, average, variation and dominant byte(s) in file uploaded."""
