@@ -22,7 +22,22 @@ def generate_palette(analysis):
     return palette
 
 
-def save_artwork(figure, filepath):
-    """Save the generated artwork as an image file."""
+def generate_artwork(data, analysis):
+    """Generate the complete artwork from the uploaded file."""
 
-    figure.savefig(filepath)
+    palette = generate_palette(analysis)
+
+    figure, ax = plt.subplots(figsize=(5, 5), dpi=100) # **fig_kw in plt.subplots documentation -> passes to plt.figure
+
+    ax.set_xlim(0, 500)
+    ax.set_ylim(0, 500)
+    ax.set_aspect("equal")
+    ax.axis("off")
+
+    return figure
+
+
+def save_artwork(figure, filepath):
+    """Save the generated artwork as a png image file."""
+
+    figure.savefig(filepath, dpi=100, format="png")
