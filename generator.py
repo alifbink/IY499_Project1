@@ -1,6 +1,7 @@
 import matplotlib.pyplot as plt
 
 def generate_palette(analysis):
+    """Generate palette based on effects of analysis on rgb."""
     dominant_bytes = analysis["dominant_bytes"]
     palette = []
 
@@ -21,6 +22,11 @@ def generate_palette(analysis):
 
     return palette
 
+def draw_background(ax, palette):
+    """Set background colour of the artwork."""
+
+    ax.set_facecolor(palette[0])
+
 
 def generate_artwork(data, analysis):
     """Generate the complete artwork from the uploaded file."""
@@ -28,6 +34,8 @@ def generate_artwork(data, analysis):
     palette = generate_palette(analysis)
 
     figure, ax = plt.subplots(figsize=(5, 5), dpi=100) # **fig_kw in plt.subplots documentation -> passes to plt.figure
+
+    draw_background(ax, palette)
 
     ax.set_xlim(0, 500)
     ax.set_ylim(0, 500)
