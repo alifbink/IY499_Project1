@@ -53,12 +53,14 @@ def draw_patterns(ax, data, palette, analysis):
 
         colour = palette[i % len(palette)]
 
-        if byte % 3 == 0:
-            shape = Circle((x, y), size, color=colour, alpha=0.7)
-        elif byte % 3 == 1:
+        if byte % 4 == 0:
+            shape = Circle((x, y), size, color=colour, alpha=0.6)
+        elif byte % 4 == 1:
             shape = Rectangle((x, y), size, size, color=colour, alpha=0.6)
+        elif byte % 4 == 2:
+            shape = RegularPolygon((x, y), 8, radius=size, color=colour, alpha=0.6)
         else:
-            shape = RegularPolygon((x, y), 8, radius=size, color=colour, alpha=0.5)
+            shape = RegularPolygon((x, y), 6, radius=size, color=colour, alpha=0.6)
 
         ax.add_patch(shape)
 
