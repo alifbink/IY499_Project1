@@ -12,6 +12,7 @@ def select_file():
 
     if filepath:
         filename = filepath.split("/")[-1] # separates the filename from the filepath
+        # TODO(optional): accomodate for filepaths with other conventions than "/"
         file_label.config(text=filename) # display filename now
         status_label.config(text="File selected successfully.")
     else:
