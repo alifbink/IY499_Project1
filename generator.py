@@ -9,7 +9,7 @@ def generate_palette(analysis):
     for byte, _ in dominant_bytes:
 
         # here, % 256 ensures whatever is calculated is within 0-255
-        # color palette in matplotlib for rgb uses 0 to 255 the same as 0 to 1 in floating points
+        # colour palette in matplotlib for rgb uses 0 to 1 for colour intensity
         red = (((byte * analysis["average"] * analysis["variation"])) % 256) / 255
         green = ((byte * analysis["average"]) % 256) / 255
         blue = ((byte * analysis["variation"]) % 256) / 255
@@ -42,7 +42,7 @@ def draw_patterns(ax, data, palette, analysis):
         x = data[(i + int(counter/analysis["variation"])) % len(data)] / 255 * 500
         y = data[(i + int(analysis["variation"]/counter)) % len(data)] / 255 * 500
 
-        size = 10 + (byte / 255 * 40) + (analysis["variation"] / 255 * 30) # minimum shape size + extra variations
+        size = 10 + (byte / 255 * 40) + (analysis["variation"] / 255 * 40) # minimum shape size + extra variations
 
         colour = palette[i % len(palette)]
 

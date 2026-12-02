@@ -1,5 +1,7 @@
 import tkinter as tk
 from tkinter import filedialog
+from preview import show_preview
+from processing import generate_file_artwork
 
 filepath = "" # needs definition to avoid NameError in generate_button_clicked()
 
@@ -26,13 +28,27 @@ def generate_button_clicked():
         status_label.config(text="Please select a file first.")
         return
 
-    status_label.config(text="Ready to generate artwork!")
+    try:
+        # Generate the artwork
+        figure = generate_file_artwork(filepath)
+
+        # Extract filename without extension
+        filename = filepath.split("/")[-1].split(".")[0]
+
+        # Display artwork in a new window
+        show_preview(root, figure, filename)
+
+        status_label.config(text="Artwork preview opened.")
+
+    except Exception as error:
+        status_label.config(text="Error: " + str(error))
+
 
 
 def create_window():
     """Create main application window."""
 
-    global file_label, status_label
+    global file_label, status_label, root
 
     root = tk.Tk()
     root.title("Art Generator")
