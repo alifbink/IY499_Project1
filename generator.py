@@ -1,6 +1,8 @@
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Rectangle, RegularPolygon
-from random import randint
+
+MINIMUM_SIZE = 15
+SHAPES_RES = 10
 
 def generate_palette(analysis):
     """Generate palette based on effects of analysis on rgb."""
@@ -10,10 +12,10 @@ def generate_palette(analysis):
     for byte, _ in dominant_bytes:
 
         # here, % 256 ensures whatever is calculated is within 0-255
-        # color palette in matplotlib for rgb uses 0 to 255 the same as 0 to 1 in floating points
-        red = (((byte * analysis["average"] * analysis["variation"])) % 256) / 255
-        green = ((byte * analysis["average"]) % 256) / 255
-        blue = ((byte * analysis["variation"]) % 256) / 255
+        # colour palette in matplotlib for rgb uses 0 to 1 for colour intensity
+        red = (((byte * analysis["average"] * analysis["variation"])) % 256) / 256
+        green = ((byte * analysis["average"]) % 256) / 256
+        blue = ((byte * analysis["variation"]) % 256) / 256
 
         colour = (red, green, blue)
         palette.append(colour)
@@ -35,24 +37,30 @@ def draw_patterns(ax, data, palette, analysis):
     if len(data) == 0 or len(palette) == 0:
         return
 
-    counter = int(analysis["average"])
+    counter = int((analysis["dominant_bytes"][0][1])/SHAPES_RES)
+    print(counter)
+
+    if counter == 0 or analysis["variation"] == 0: # SAFEGUARD, IMPROVE LATER
+        return
 
     for i in range(counter):
         byte = data[i % len(data)] # modulo len(data) ensures index from 0 to len(data) - 1
 
-        x = data[(i * randint(0, len(data) - 1)) % len(data)] / 255 * 500
-        y = data[(i * randint(0, len(data) - 1)) % len(data)] / 255 * 500
+        x = data[(i + int(counter/analysis["variation"])) % len(data)] / 255 * 500
+        y = data[(i + int(analysis["variation"]/counter)) % len(data)] / 255 * 500
 
-        size = 5 + (byte / 255 * 40) + (analysis["variation"] / 255 * 30) # minimum shape size + extra variations
+        size = MINIMUM_SIZE + (byte / 255 * 40) + (analysis["variation"] / 255 * 40) # minimum shape size + extra variations
 
         colour = palette[i % len(palette)]
 
-        if byte % 3 == 0:
-            shape = Circle((x, y), size, color=colour, alpha=0.7)
-        elif byte % 3 == 1:
+        if byte % 4 == 0:
+            shape = Circle((x, y), size, color=colour, alpha=0.6)
+        elif byte % 4 == 1:
             shape = Rectangle((x, y), size, size, color=colour, alpha=0.6)
+        elif byte % 4 == 2:
+            shape = RegularPolygon((x, y), 8, radius=size, color=colour, alpha=0.6)
         else:
-            shape = RegularPolygon((x, y), 8, radius=size, color=colour, alpha=0.5)
+            shape = RegularPolygon((x, y), 6, radius=size, color=colour, alpha=0.6)
 
         ax.add_patch(shape)
 
