@@ -16,15 +16,17 @@ The artwork is a visual representation of characteristics of the file's binary d
 
 The intended project structure is:
 art_generator/
-│
+
 ├── main.py
+
 ├── interface.py
+
 ├── file_handling.py
+
 ├── generator.py
-│
+
 └── output/
 
-Requirements
 The project uses:
 - Python 3
 - Matplotlib
