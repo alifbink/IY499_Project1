@@ -1,6 +1,5 @@
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Rectangle, RegularPolygon
-from random import randint
 
 def generate_palette(analysis):
     """Generate palette based on effects of analysis on rgb."""
@@ -40,10 +39,10 @@ def draw_patterns(ax, data, palette, analysis):
     for i in range(counter):
         byte = data[i % len(data)] # modulo len(data) ensures index from 0 to len(data) - 1
 
-        x = data[(i * randint(0, len(data) - 1)) % len(data)] / 255 * 500
-        y = data[(i * randint(0, len(data) - 1)) % len(data)] / 255 * 500
+        x = data[(i + int(counter/analysis["variation"])) % len(data)] / 255 * 500
+        y = data[(i + int(analysis["variation"]/counter)) % len(data)] / 255 * 500
 
-        size = 5 + (byte / 255 * 40) + (analysis["variation"] / 255 * 30) # minimum shape size + extra variations
+        size = 10 + (byte / 255 * 40) + (analysis["variation"] / 255 * 30) # minimum shape size + extra variations
 
         colour = palette[i % len(palette)]
 
