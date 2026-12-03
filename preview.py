@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import filedialog
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from generator import save_artwork
+import matplotlib.pyplot as plt
 
 preview_window = None
 canvas = None
@@ -9,13 +10,12 @@ status_label = None
 current_figure = None
 current_filename = ""
 
-
-
 def show_preview(root, figure, filename):
     """Display or update the artwork preview."""
 
     global preview_window, canvas, status_label, current_figure, current_filename
 
+    previous_figure = current_figure
     current_figure = figure
     current_filename = filename
 
@@ -56,14 +56,19 @@ def show_preview(root, figure, filename):
         )
         save_button.pack(pady=10)
 
-        # Create the first Matplotlib canvas
-        canvas = FigureCanvasTkAgg(figure, master=preview_window)
-        canvas.draw()
-        canvas.get_tk_widget().pack(fill=tk.BOTH, expand=True)
-
     else:
-        # Replace the existing figure with the new one
-        canvas.figure = figure
-        canvas.draw()
+        # Remove the previous Matplotlib canvas
+        canvas.get_tk_widget().destroy()
+
+        # Close the previous figure
+        if previous_figure is not None:
+            plt.close(previous_figure)
 
         status_label.config(text="New artwork generated.")
+
+    # Create a new canvas for the current figure
+    canvas = FigureCanvasTkAgg(figure, master=preview_window)
+    canvas.draw()
+
+    canvas.get_tk_widget().pack(fill=tk.BOTH, expand=True)
+
