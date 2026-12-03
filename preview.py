@@ -25,8 +25,9 @@ def show_preview(root, figure, filename):
         preview_window = tk.Toplevel(root)
         preview_window.title("Artwork Preview")
         preview_window.geometry("650x650")
+        preview_window.minsize(650, 650)
 
-        status_label = tk.Label(preview_window, text="Artwork preview")
+        status_label = tk.Label(preview_window, text="artwork")
         status_label.pack(pady=5)
 
         def save_button_clicked():
@@ -44,10 +45,10 @@ def show_preview(root, figure, filename):
 
             try:
                 save_artwork(current_figure, filepath)
-                status_label.config(text="Artwork saved successfully.")
+                status_label.config(text="artwork saved successfully.")
 
             except Exception as error:
-                status_label.config(text="Error: " + str(error))
+                status_label.config(text="error: " + str(error))
 
         save_button = tk.Button(
             preview_window,
@@ -64,7 +65,7 @@ def show_preview(root, figure, filename):
         if previous_figure is not None:
             plt.close(previous_figure)
 
-        status_label.config(text="New artwork generated.")
+        status_label.config(text="new artwork generated.")
 
     # Create a new canvas for the current figure
     canvas = FigureCanvasTkAgg(figure, master=preview_window)

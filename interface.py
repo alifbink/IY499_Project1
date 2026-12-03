@@ -53,6 +53,7 @@ def create_window():
     root = tk.Tk()
     root.title("Art Generator")
     root.geometry("500x400")
+    root.resizable(0,0)
 
     title_label = tk.Label(root, text="art generator", font=("Arial", 24, "bold"))
     title_label.pack(pady=20)
