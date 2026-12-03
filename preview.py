@@ -1,47 +1,69 @@
 import tkinter as tk
 from tkinter import filedialog
-
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
-
 from generator import save_artwork
+
+preview_window = None
+canvas = None
+status_label = None
+current_figure = None
+current_filename = ""
+
 
 
 def show_preview(root, figure, filename):
-    """Display generated artwork in a separate window."""
+    """Display or update the artwork preview."""
 
-    preview_window = tk.Toplevel(root)
-    preview_window.title("Artwork Preview")
-    preview_window.geometry("650x650")
+    global preview_window, canvas, status_label, current_figure, current_filename
 
-    # Display the Matplotlib figure inside the Tkinter window
-    canvas = FigureCanvasTkAgg(figure, master=preview_window)
-    canvas.draw()
+    current_figure = figure
+    current_filename = filename
 
-    canvas.get_tk_widget().pack(fill=tk.BOTH, expand=True)
+    # Create the preview window if it doesn't exist
+    if (preview_window is None) or (not preview_window.winfo_exists()):
 
-    # Status message
-    status_label = tk.Label(preview_window, text="Artwork preview")
-    status_label.pack(pady=5)
+        preview_window = tk.Toplevel(root)
+        preview_window.title("Artwork Preview")
+        preview_window.geometry("650x650")
 
-    def save_button_clicked():
-        """Allow the user to choose where to save the artwork."""
+        status_label = tk.Label(preview_window, text="Artwork preview")
+        status_label.pack(pady=5)
 
-        filepath = filedialog.asksaveasfilename(
-            title="Save Artwork",
-            initialfile=filename + "_artwork.png",
-            defaultextension=".png",
-            filetypes=[("PNG Image", "*.png")]
+        def save_button_clicked():
+            """Save the currently displayed artwork."""
+
+            filepath = filedialog.asksaveasfilename(
+                title="Save Artwork",
+                initialfile=current_filename + "_artwork.png",
+                defaultextension=".png",
+                filetypes=[("PNG Image", "*.png")]
+            )
+
+            if not filepath:
+                return
+
+            try:
+                save_artwork(current_figure, filepath)
+                status_label.config(text="Artwork saved successfully.")
+
+            except Exception as error:
+                status_label.config(text="Error: " + str(error))
+
+        save_button = tk.Button(
+            preview_window,
+            text="Save Artwork",
+            command=save_button_clicked
         )
+        save_button.pack(pady=10)
 
-        if not filepath:
-            return
+        # Create the first Matplotlib canvas
+        canvas = FigureCanvasTkAgg(figure, master=preview_window)
+        canvas.draw()
+        canvas.get_tk_widget().pack(fill=tk.BOTH, expand=True)
 
-        try:
-            save_artwork(figure, filepath)
-            status_label.config(text="Artwork saved successfully.")
+    else:
+        # Replace the existing figure with the new one
+        canvas.figure = figure
+        canvas.draw()
 
-        except Exception as error:
-            status_label.config(text="Error: " + str(error))
-
-    save_button = tk.Button(preview_window, text="Save Artwork", command=save_button_clicked)
-    save_button.pack(pady=10)
+        status_label.config(text="New artwork generated.")
