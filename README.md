@@ -1,6 +1,6 @@
 art generator.
 
-GitHub Repository URL
+GitHub Repository URL  
 The source code for this project is available on GitHub: https://github.com/alifbink/IY499_Project1
 
 Identification
@@ -8,16 +8,16 @@ Identification
 - P-number: P535818
 - Course code: IY499
 
-Declaration of Own Work
+Declaration of Own Work  
 I confirm that this assignment is my own work.
 Where I have referred to academic sources, I have provided proper in-text citations and included the sources in the final reference list.
 
-Introduction
+Introduction  
 "art generator." is a Python application that converts the raw binary data of a user-selected file into abstract digital artwork. It uses Tkinter to provide a graphical user interface and Matplotlib to generate and display the artwork.
 
 The application reads files as bytes rather than interpreting their contents according to their file formats. It analyses the byte values and uses the results to influence the colours, positions, sizes and types of geometric shapes in the generated image.
 
-The main functionality of the app includes:
+The main functionality of the app includes:  
 - File selection and reading: Allows the user to select a file and reads its contents in binary mode.
 - Byte analysis: Calculates byte frequencies, the average byte value, and the average absolute difference between consecutive bytes. It also sorts byte values by frequency to identify the most common values.
 - Artwork generation and saving: Uses the raw bytes and analysis results to generate abstract artwork containing circles, rectangles and regular polygons. The user can preview the result and save it as a PNG image.
@@ -54,17 +54,17 @@ Libraries Used
 - Matplotlib Tk backend (FigureCanvasTkAgg): Embeds the Matplotlib figure inside the Tkinter preview window.
 - Python standard library: Provides the language's built-in file handling and data-processing functionality.
 
-Project Structure
-art_generator/
-├── main.py             # Entry point; launches the application
-├── interface.py        # Main Tkinter window and user interactions
-├── file_handling.py    # Reads files and analyses their byte data
-├── processing.py       # Coordinates reading, analysis and generation
-├── generator.py        # Creates the colour palette and geometric artwork
-├── preview.py          # Displays artwork and handles saving
-└── README.md           # Project documentation
+Project Structure  
+art_generator/  
+├── main.py             # Entry point; launches the application  
+├── interface.py        # Main Tkinter window and user interactions  
+├── file_handling.py    # Reads files and analyses their byte data  
+├── processing.py       # Coordinates reading, analysis and generation  
+├── generator.py        # Creates the colour palette and geometric artwork  
+├── preview.py          # Displays artwork and handles saving  
+└── README.md           # Project documentation  
 
-Testing
+Testing  
 The following test scenarios were used to check the application. They describe expected behaviour and were marked as completed only after the tests had actually been performed.
 
 Valid cases
