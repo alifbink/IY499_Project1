@@ -29,8 +29,11 @@ def generate_button_clicked():
         return
 
     try:
+        minimum_size = minimum_size_slider.get()
+        shapes_res = shapes_res_slider.get()
+
         # Generate the artwork
-        figure = generate_file_artwork(filepath)
+        figure = generate_file_artwork(filepath, minimum_size, shapes_res)
 
         # Extract filename without extension
         filename = os.path.basename(filepath)
@@ -64,10 +67,11 @@ def create_window():
     """Create main application window."""
 
     global file_label, status_label, root
+    global minimum_size_slider, shapes_res_slider
 
     root = tk.Tk()
     root.title("Art Generator")
-    root.geometry("500x400")
+    root.geometry("500x550")
     root.resizable(0,0)
 
     title_label = tk.Label(root, text="--! art generator !--", font=("Arial", 24, "bold"))
@@ -81,6 +85,30 @@ def create_window():
 
     file_label = tk.Label(root,text="No file selected")
     file_label.pack(pady=5)
+
+    # Default value is 15, with a range from 5 to 40.
+    minimum_size_label = tk.Label(root, text="Minimum Shape Size: 15")
+    minimum_size_label.pack(pady=(15, 0))
+
+    minimum_size_slider = tk.Scale(root, from_=5, to=40, orient=tk.HORIZONTAL, length=300, resolution=5,
+        command=lambda value: minimum_size_label.config(
+            text="Minimum Shape Size: " + str(int(float(value)))
+        )
+    )
+    minimum_size_slider.set(15)
+    minimum_size_slider.pack()
+
+    # Default value is 10, with a range from 5 to 30.
+    shapes_res_label = tk.Label(root, text="Shape Resolution: 0.1")
+    shapes_res_label.pack(pady=(15, 0))
+
+    shapes_res_slider = tk.Scale(root, from_=5, to=30, orient=tk.HORIZONTAL, length=300, resolution=5,
+        command=lambda value: shapes_res_label.config(
+            text="Shape Resolution: " + f"{1/float(value):.2f}"
+        )
+    )
+    shapes_res_slider.set(10)
+    shapes_res_slider.pack()
 
     generate_button = tk.Button(root,text="Generate Artwork", command=generate_button_clicked)
     generate_button.pack(pady=20)

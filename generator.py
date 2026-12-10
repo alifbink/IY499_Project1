@@ -31,14 +31,14 @@ def draw_background(ax, palette):
 
     ax.set_facecolor(palette[0])
 
-def draw_patterns(ax, data, palette, analysis):
+def draw_patterns(ax, data, palette, analysis, minimum_size=MINIMUM_SIZE, shapes_res=SHAPES_RES):
     """Draw shapes using the file's byte values."""
 
     if len(data) == 0 or len(palette) == 0:
         return
 
-    counter = int((analysis["dominant_bytes"][0][1])/SHAPES_RES)
-    print(f"Number of shapes with resolution {SHAPES_RES}: {counter}")
+    counter = int((analysis["dominant_bytes"][0][1])/shapes_res)
+    print(f"Number of shapes with inverse resolution {shapes_res}: {counter}")
 
     if counter == 0 or analysis["variation"] == 0: # SAFEGUARD, IMPROVE LATER
         return
@@ -49,7 +49,7 @@ def draw_patterns(ax, data, palette, analysis):
         x = data[(i + int(counter/analysis["variation"])) % len(data)] / 255 * 500
         y = data[(i + int(analysis["variation"]/counter)) % len(data)] / 255 * 500
 
-        size = MINIMUM_SIZE + (byte / 255 * 40) + (analysis["variation"] / 255 * 40) # minimum shape size + extra variations
+        size = minimum_size + (byte / 255 * 40) + (analysis["variation"] / 255 * 40) # minimum shape size + extra variations
 
         colour = palette[i % len(palette)]
 
@@ -65,7 +65,7 @@ def draw_patterns(ax, data, palette, analysis):
         ax.add_patch(shape)
 
 
-def generate_artwork(data, analysis):
+def generate_artwork(data, analysis, minimum_size=MINIMUM_SIZE, shapes_res=SHAPES_RES):
     """Generate the complete artwork from the uploaded file."""
 
     palette = generate_palette(analysis)
@@ -73,7 +73,7 @@ def generate_artwork(data, analysis):
     figure, ax = plt.subplots(figsize=(5, 5), dpi=100) # **fig_kw in plt.subplots documentation -> passes to plt.figure
 
     draw_background(ax, palette)
-    draw_patterns(ax, data, palette, analysis)
+    draw_patterns(ax, data, palette, analysis, minimum_size, shapes_res)
 
     ax.set_xlim(0, 500)
     ax.set_ylim(0, 500)
