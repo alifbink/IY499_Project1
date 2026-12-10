@@ -38,7 +38,7 @@ def draw_patterns(ax, data, palette, analysis):
         return
 
     counter = int((analysis["dominant_bytes"][0][1])/SHAPES_RES)
-    print(counter)
+    print(f"Number of shapes with resolution {SHAPES_RES}: {counter}")
 
     if counter == 0 or analysis["variation"] == 0: # SAFEGUARD, IMPROVE LATER
         return
