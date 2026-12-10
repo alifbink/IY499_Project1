@@ -87,4 +87,3 @@ def save_artwork(figure, filepath):
     """Save the generated artwork as a png image file."""
 
     figure.savefig(filepath, dpi=100, format="png")
-    plt.close(figure)
