@@ -52,7 +52,7 @@ Libraries Used
 - Matplotlib (matplotlib.pyplot): Creates the artwork figure, draws the background and geometric shapes, and saves the image.
 - Matplotlib patches (Circle, Rectangle, RegularPolygon): Provide the geometric shapes used in the artwork.
 - Matplotlib Tk backend (FigureCanvasTkAgg): Embeds the Matplotlib figure inside the Tkinter preview window.
-- Python standard library: Provides the language's built-in file handling and data-processing functionality.
+- Python standard libraries: Provides the language's built-in file handling and data-processing functionality.
 
 Project Structure  
 art_generator/  

@@ -1,4 +1,5 @@
 import tkinter as tk
+import os
 from tkinter import filedialog
 from preview import show_preview
 from processing import generate_file_artwork
@@ -13,8 +14,7 @@ def select_file():
     filepath = filedialog.askopenfilename(title="Select a file")
 
     if filepath:
-        filename = filepath.split("/")[-1] # separates the filename from the filepath
-        # TODO(optional): accomodate for filepaths with other conventions than "/"
+        filename = os.path.splitext(os.path.basename(filepath))[0]
         file_label.config(text=filename) # display filename now
         status_label.config(text="File selected successfully.")
     else:
@@ -33,15 +33,30 @@ def generate_button_clicked():
         figure = generate_file_artwork(filepath)
 
         # Extract filename without extension
-        filename = filepath.split("/")[-1].split(".")[0]
+        filename = os.path.basename(filepath)
 
         # Display artwork in a new window
         show_preview(root, figure, filename)
 
         status_label.config(text="Artwork preview opened.")
 
+    except FileNotFoundError as error:
+        status_label.config(text=str(error))
+
+    except PermissionError as error:
+        status_label.config(text=str(error))
+
+    except IsADirectoryError as error:
+        status_label.config(text=str(error))
+
+    except ValueError as error:
+        status_label.config(text=str(error))
+
+    except OSError as error:
+        status_label.config(text=str(error))
+
     except Exception as error:
-        status_label.config(text="Error: " + str(error))
+        status_label.config(text="Unexpected error: " + str(error))
 
 
 
@@ -55,7 +70,7 @@ def create_window():
     root.geometry("500x400")
     root.resizable(0,0)
 
-    title_label = tk.Label(root, text="art generator", font=("Arial", 24, "bold"))
+    title_label = tk.Label(root, text="--! art generator !--", font=("Arial", 24, "bold"))
     title_label.pack(pady=20)
 
     description_label = tk.Label(root, text="turn your files into abstract artwork.")

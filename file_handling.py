@@ -1,11 +1,25 @@
 # file handling
-
+    
 def read_file(filepath):
     """Simple file reader that reads a file as raw bytes and returns the data."""
-    with open(filepath, "rb") as file:
-        data = file.read()
 
-    return data
+    try:
+        with open(filepath, "rb") as file:
+            data = file.read()
+
+        return data
+
+    except FileNotFoundError:
+        raise FileNotFoundError("The selected file could not be found.")
+
+    except PermissionError:
+        raise PermissionError("You do not have permission to read this file.")
+
+    except IsADirectoryError:
+        raise IsADirectoryError("The selected path is a directory, not a file.")
+
+    except OSError:
+        raise OSError("An error occurred while reading the file.")
 
 # analysers
 

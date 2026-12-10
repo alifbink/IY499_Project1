@@ -27,7 +27,7 @@ def show_preview(root, figure, filename):
         preview_window.geometry("650x650")
         preview_window.minsize(650, 650)
 
-        status_label = tk.Label(preview_window, text="artwork")
+        status_label = tk.Label(preview_window, text="--! artwork !--")
         status_label.pack(pady=5)
 
         def save_button_clicked():
@@ -45,10 +45,16 @@ def show_preview(root, figure, filename):
 
             try:
                 save_artwork(current_figure, filepath)
-                status_label.config(text="artwork saved successfully.")
+                status_label.config(text="Artwork saved successfully.")
+
+            except PermissionError:
+                status_label.config(text="You do not have permission to save here.")
+
+            except OSError:
+                status_label.config(text="An error occurred while saving the artwork.")
 
             except Exception as error:
-                status_label.config(text="error: " + str(error))
+                status_label.config(text="Unexpected error: " + str(error))
 
         save_button = tk.Button(
             preview_window,
